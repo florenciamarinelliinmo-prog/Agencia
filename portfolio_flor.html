@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Florencia Marinelli</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,900;1,400;1,900&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --crema: #F2EDE4;
+  --crema-oscuro: #E8E0D2;
+  --tinta: #1A1612;
+  --tinta-suave: #4A3F35;
+  --acento: #C4651A;
+  --acento-claro: #E8B87A;
+  --linea: rgba(26,22,18,0.12);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--crema);
+  color: var(--tinta);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  overflow-x: hidden;
+}
+
+/* ── HEADER ── */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 2rem 3.5rem;
+  border-bottom: 1px solid var(--linea);
+  position: sticky;
+  top: 0;
+  background: var(--crema);
+  z-index: 100;
+}
+
+.logo {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  color: var(--tinta);
+  text-decoration: none;
+}
+
+nav { display: flex; gap: 2.5rem; align-items: center; }
+nav a {
+  font-size: 0.82rem;
+  color: var(--tinta-suave);
+  text-decoration: none;
+  letter-spacing: 0.04em;
+  transition: color 0.2s;
+}
+nav a:hover { color: var(--tinta); }
+
+/* ── HERO ── */
+.hero {
+  padding: 5rem 3.5rem 4rem;
+  border-bottom: 1px solid var(--linea);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-eyebrow {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--acento);
+  margin-bottom: 2.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.hero-eyebrow::before {
+  content: '';
+  width: 32px;
+  height: 1px;
+  background: var(--acento);
+  display: inline-block;
+}
+
+.hero-layout {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 4rem;
+}
+
+.hero-title {
+  font-family: 'Playfair Display', serif;
+  font-weight: 900;
+  font-size: clamp(4rem, 10vw, 9rem);
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  color: var(--tinta);
+}
+
+.hero-title .italic {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--acento);
+}
+
+.hero-title .outline {
+  -webkit-text-stroke: 1.5px var(--tinta);
+  color: transparent;
+}
+
+.hero-right {
+  max-width: 300px;
+  padding-bottom: 1rem;
+}
+
+.hero-desc {
+  font-size: 0.95rem;
+  line-height: 1.75;
+  color: var(--tinta-suave);
+  margin-bottom: 2rem;
+}
+
+.hero-cta {
+  display: inline-block;
+  background: var(--tinta);
+  color: var(--crema);
+  padding: 0.9rem 2rem;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+.hero-cta:hover { background: var(--acento); }
+
+.hero-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 4rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--linea);
+}
+
+.stats { display: flex; gap: 4rem; }
+
+.stat-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.2rem;
+  font-weight: 900;
+  color: var(--tinta);
+  display: block;
+  line-height: 1;
+}
+.stat-label {
+  font-size: 0.72rem;
+  color: var(--tinta-suave);
+  letter-spacing: 0.06em;
+  margin-top: 4px;
+  display: block;
+}
+
+.hero-mark {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 0.9rem;
+  color: var(--tinta-suave);
+}
+
+/* ── MANIFESTO BAND ── */
+.manifesto {
+  padding: 2.5rem 3.5rem;
+  background: var(--tinta);
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.manifesto-track {
+  display: inline-flex;
+  gap: 3rem;
+  animation: scroll-left 20s linear infinite;
+}
+
+.manifesto-track span {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 1.1rem;
+  color: var(--crema);
+  opacity: 0.7;
+  flex-shrink: 0;
+}
+
+.manifesto-track span.dot {
+  color: var(--acento-claro);
+  font-style: normal;
+  opacity: 1;
+}
+
+@keyframes scroll-left {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* ── SOBRE ── */
+.sobre {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-bottom: 1px solid var(--linea);
+}
+
+.sobre-izq {
+  padding: 6rem 3.5rem;
+  border-right: 1px solid var(--linea);
+}
+
+.sobre-der {
+  padding: 6rem 3.5rem;
+}
+
+.label {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--acento);
+  display: block;
+  margin-bottom: 2rem;
+}
+
+.sobre-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+  font-weight: 900;
+  line-height: 1.15;
+  color: var(--tinta);
+  margin-bottom: 2rem;
+}
+
+.sobre-title em {
+  font-style: italic;
+  color: var(--acento);
+}
+
+.sobre-texto {
+  font-size: 0.95rem;
+  line-height: 1.8;
+  color: var(--tinta-suave);
+  margin-bottom: 1.5rem;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 2.5rem;
+}
+
+.tag {
+  border: 1px solid var(--linea);
+  color: var(--tinta-suave);
+  font-family: 'DM Mono', monospace;
+  font-size: 0.68rem;
+  padding: 0.4rem 1rem;
+  letter-spacing: 0.06em;
+}
+
+/* ── PROYECTOS ── */
+.proyectos { border-bottom: 1px solid var(--linea); }
+
+.proyectos-header {
+  padding: 4rem 3.5rem 3rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  border-bottom: 1px solid var(--linea);
+}
+
+.proyectos-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 900;
+  line-height: 1.05;
+  color: var(--tinta);
+}
+
+.proyectos-title em { font-style: italic; color: var(--acento); }
+
+.total {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.72rem;
+  color: var(--tinta-suave);
+  letter-spacing: 0.08em;
+}
+
+/* PROYECTO FEATURED */
+.proyecto-featured {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-bottom: 1px solid var(--linea);
+}
+
+.proyecto-featured-info {
+  padding: 4rem 3.5rem;
+  border-right: 1px solid var(--linea);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.proyecto-tipo {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--acento);
+  display: block;
+  margin-bottom: 1.5rem;
+}
+
+.proyecto-nombre {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  font-weight: 900;
+  line-height: 1.1;
+  color: var(--tinta);
+  margin-bottom: 1.5rem;
+}
+
+.proyecto-nombre em { font-style: italic; font-weight: 400; }
+
+.proyecto-desc {
+  font-size: 0.92rem;
+  line-height: 1.8;
+  color: var(--tinta-suave);
+  flex: 1;
+  margin-bottom: 2.5rem;
+}
+
+.proyecto-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding-top: 2rem;
+  border-top: 1px solid var(--linea);
+}
+
+.resultado-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.5rem;
+  font-weight: 900;
+  color: var(--tinta);
+  display: block;
+  line-height: 1;
+}
+
+.resultado-label {
+  font-size: 0.78rem;
+  color: var(--tinta-suave);
+  margin-top: 4px;
+  display: block;
+}
+
+.proyecto-anio {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.72rem;
+  color: var(--tinta-suave);
+  letter-spacing: 0.06em;
+}
+
+/* Album visual */
+.proyecto-featured-visual {
+  padding: 4rem 3rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: var(--crema-oscuro);
+}
+
+.album-titulo {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 0.85rem;
+  color: var(--tinta-suave);
+  margin-bottom: 1.5rem;
+  letter-spacing: 0.04em;
+}
+
+.album-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.fig {
+  aspect-ratio: 3/4;
+  border-radius: 8px;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(26,22,18,0.1);
+}
+
+.fig-filled {
+  background: linear-gradient(160deg, #1e3a6e 0%, #2d5ca8 100%);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 8px;
+}
+
+.fig-filled::before {
+  content: '';
+  position: absolute;
+  top: 30%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 55%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.15);
+}
+
+.fig-nombre {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.45rem;
+  color: rgba(255,255,255,0.8);
+  letter-spacing: 0.05em;
+  position: relative;
+  z-index: 1;
+}
+
+.fig-vacia {
+  background: var(--crema);
+  border: 1.5px dashed rgba(26,22,18,0.2);
+}
+
+/* PROYECTOS GRILLA */
+.proyectos-grilla {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.proy-card {
+  padding: 3.5rem 3.5rem;
+  border-bottom: 1px solid var(--linea);
+  border-right: 1px solid var(--linea);
+  transition: background 0.2s;
+}
+
+.proy-card:nth-child(even) { border-right: none; }
+.proy-card:hover { background: var(--crema-oscuro); }
+
+/* ── PROCESO ── */
+.proceso {
+  padding: 6rem 3.5rem;
+  border-bottom: 1px solid var(--linea);
+  background: var(--tinta);
+}
+
+.proceso .label { color: var(--acento-claro); }
+
+.proceso-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 900;
+  color: var(--crema);
+  margin-bottom: 4rem;
+  line-height: 1.1;
+}
+
+.proceso-title em { font-style: italic; color: var(--acento-claro); }
+
+.proceso-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3rem;
+}
+
+.proceso-item {
+  border-top: 1px solid rgba(242,237,228,0.15);
+  padding-top: 2rem;
+}
+
+.proceso-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 4rem;
+  font-weight: 900;
+  color: rgba(242,237,228,0.08);
+  display: block;
+  line-height: 1;
+  margin-bottom: 1.5rem;
+}
+
+.proceso-nombre {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--crema);
+  margin-bottom: 0.75rem;
+}
+
+.proceso-desc {
+  font-size: 0.88rem;
+  color: rgba(242,237,228,0.55);
+  line-height: 1.75;
+}
+
+/* ── CONTACTO ── */
+.contacto {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-bottom: 1px solid var(--linea);
+}
+
+.contacto-izq {
+  padding: 6rem 3.5rem;
+  border-right: 1px solid var(--linea);
+  background: var(--crema-oscuro);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.contacto-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  font-weight: 900;
+  line-height: 1;
+  color: var(--tinta);
+}
+
+.contacto-title em {
+  font-style: italic;
+  color: var(--acento);
+}
+
+.contacto-der {
+  padding: 6rem 3.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.contacto-intro {
+  font-size: 0.95rem;
+  line-height: 1.8;
+  color: var(--tinta-suave);
+  margin-bottom: 3rem;
+}
+
+.contacto-links { display: flex; flex-direction: column; }
+
+.c-link {
+  display: grid;
+  grid-template-columns: 90px 1fr;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.5rem 0;
+  border-bottom: 1px solid var(--linea);
+  text-decoration: none;
+  color: var(--tinta);
+  transition: color 0.2s;
+}
+.c-link:first-child { border-top: 1px solid var(--linea); }
+.c-link:hover { color: var(--acento); }
+
+.c-link-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--tinta-suave);
+}
+
+.c-link-val {
+  font-size: 0.92rem;
+  color: inherit;
+}
+
+/* ── FOOTER ── */
+footer {
+  padding: 2rem 3.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.footer-logo {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 1rem;
+  color: var(--tinta);
+}
+
+.footer-copy {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.68rem;
+  color: var(--tinta-suave);
+  letter-spacing: 0.06em;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+  header { padding: 1.5rem; }
+  .hero { padding: 3rem 1.5rem 2.5rem; }
+  .hero-layout { grid-template-columns: 1fr; }
+  .hero-right { max-width: 100%; }
+  .manifesto { padding: 2rem 1.5rem; }
+  .sobre { grid-template-columns: 1fr; }
+  .sobre-izq { padding: 3rem 1.5rem; border-right: none; border-bottom: 1px solid var(--linea); }
+  .sobre-der { padding: 3rem 1.5rem; }
+  .proyectos-header { padding: 3rem 1.5rem 2rem; flex-direction: column; gap: 1rem; align-items: flex-start; }
+  .proyecto-featured { grid-template-columns: 1fr; }
+  .proyecto-featured-info { padding: 3rem 1.5rem; border-right: none; border-bottom: 1px solid var(--linea); }
+  .proyecto-featured-visual { padding: 3rem 1.5rem; }
+  .proyectos-grilla { grid-template-columns: 1fr; }
+  .proy-card { padding: 2.5rem 1.5rem; border-right: none; }
+  .proceso { padding: 4rem 1.5rem; }
+  .proceso-grid { grid-template-columns: 1fr; gap: 2rem; }
+  .contacto { grid-template-columns: 1fr; }
+  .contacto-izq { padding: 4rem 1.5rem; border-right: none; border-bottom: 1px solid var(--linea); }
+  .contacto-der { padding: 4rem 1.5rem; }
+  footer { padding: 2rem 1.5rem; flex-direction: column; gap: 1rem; text-align: center; }
+  .stats { gap: 2rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .manifesto-track { animation: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <a href="#" class="logo">florencia marinelli</a>
+  <nav>
+    <a href="#proyectos">proyectos</a>
+    <a href="#proceso">proceso</a>
+    <a href="#contacto">contacto</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <p class="hero-eyebrow">Creatividad con propósito — La Plata, Argentina</p>
+  <div class="hero-layout">
+    <h1 class="hero-title">
+      Ideas<br>
+      que <span class="italic">mueven</span><br>
+      <span class="outline">negocios</span>
+    </h1>
+    <div class="hero-right">
+      <p class="hero-desc">
+        Creo campañas, identidades y experiencias para negocios que quieren comunicar con alma, no con plantillas.
+        Vengo del rubro inmobiliario: sé que una idea linda sin resultado no vale nada.
+      </p>
+      <a href="#proyectos" class="hero-cta">Ver proyectos</a>
+    </div>
+  </div>
+  <div class="hero-bottom">
+    <div class="stats">
+      <div>
+        <span class="stat-num">8</span>
+        <span class="stat-label">años en el rubro</span>
+      </div>
+      <div>
+        <span class="stat-num">3</span>
+        <span class="stat-label">marcas trabajadas</span>
+      </div>
+    </div>
+    <span class="hero-mark">Marketing · Identidad · Estrategia</span>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="manifesto" aria-hidden="true">
+  <div class="manifesto-track">
+    <span>Creatividad con propósito</span><span class="dot">·</span>
+    <span>Ideas que funcionan</span><span class="dot">·</span>
+    <span>Negocios locales con identidad</span><span class="dot">·</span>
+    <span>Criterio antes que tendencia</span><span class="dot">·</span>
+    <span>Creatividad con propósito</span><span class="dot">·</span>
+    <span>Ideas que funcionan</span><span class="dot">·</span>
+    <span>Negocios locales con identidad</span><span class="dot">·</span>
+    <span>Criterio antes que tendencia</span><span class="dot">·</span>
+  </div>
+</div>
+
+<!-- SOBRE -->
+<section class="sobre" id="sobre">
+  <div class="sobre-izq">
+    <span class="label">Sobre mí</span>
+    <h2 class="sobre-title">
+      No soy diseñadora.<br>
+      Soy alguien que<br>
+      convierte ideas<br>
+      en <em>cosas reales.</em>
+    </h2>
+  </div>
+  <div class="sobre-der">
+    <p class="sobre-texto">
+      Pasé 8 años en el rubro inmobiliario y aprendí algo que ningún curso te enseña: 
+      una idea creativa que no mueve personas ni genera resultado es decoración cara.
+    </p>
+    <p class="sobre-texto">
+      Trabajo con negocios locales que quieren comunicar con identidad propia, sin depender de agencias que los tratan como un número. 
+      Entiendo el negocio porque viví el negocio.
+    </p>
+    <p class="sobre-texto">
+      Pienso desde el objetivo, diseño desde el criterio, y ejecuto yo misma. Sin intermediarios.
+    </p>
+    <div class="tags">
+      <span class="tag">estrategia de contenido</span>
+      <span class="tag">identidad de marca</span>
+      <span class="tag">campañas internas</span>
+      <span class="tag">gamificación</span>
+      <span class="tag">marketing inmobiliario</span>
+      <span class="tag">auditoría de marca</span>
+    </div>
+  </div>
+</section>
+
+<!-- PROYECTOS -->
+<section class="proyectos" id="proyectos">
+  <div class="proyectos-header">
+    <h2 class="proyectos-title">
+      Trabajo <em>real,</em><br>
+      para negocios reales.
+    </h2>
+    <span class="total">03 proyectos</span>
+  </div>
+
+  <!-- PROYECTO DESTACADO: ÁLBUM -->
+  <div class="proyecto-featured">
+    <div class="proyecto-featured-info">
+      <div>
+        <span class="proyecto-tipo">Campaña interna · Gamificación</span>
+        <h3 class="proyecto-nombre">Álbum de Figuritas<br><em>RE/MAX Alfil 2026</em></h3>
+        <p class="proyecto-desc">
+          RE/MAX Alfil necesitaba motivar a sus agentes a generar captaciones antes del Mundial. 
+          En lugar de una reunión más o un incentivo económico genérico, diseñé un álbum 
+          de figuritas personalizado: cada captación se convertía en una figurita nueva. 
+          Cada agente tiene su propia carta con su foto real, generada con IA, vestida 
+          con la camiseta de la Selección.
+          <br><br>
+          La mecánica convierte un objetivo comercial en algo que la gente quiere participar. 
+          No porque les obliguen, sino porque quieren ver su figurita completa.
+        </p>
+      </div>
+      <div class="proyecto-meta">
+        <div>
+          <span class="resultado-num">20+</span>
+          <span class="resultado-label">agentes con su figurita</span>
+        </div>
+        <span class="proyecto-anio">2026</span>
+      </div>
+    </div>
+    <div class="proyecto-featured-visual">
+      <p class="album-titulo">— Vista previa del álbum</p>
+      <div class="album-grid">
+        <div class="fig fig-filled"><span class="fig-nombre">Adri</span></div>
+        <div class="fig fig-filled"><span class="fig-nombre">Clari</span></div>
+        <div class="fig fig-filled"><span class="fig-nombre">Eze</span></div>
+        <div class="fig fig-vacia"></div>
+        <div class="fig fig-filled"><span class="fig-nombre">Facu</span></div>
+        <div class="fig fig-filled"><span class="fig-nombre">Gise</span></div>
+        <div class="fig fig-vacia"></div>
+        <div class="fig fig-filled"><span class="fig-nombre">Mati</span></div>
+        <div class="fig fig-filled"><span class="fig-nombre">Mauri</span></div>
+        <div class="fig fig-vacia"></div>
+        <div class="fig fig-filled"><span class="fig-nombre">Julio</span></div>
+        <div class="fig fig-filled"><span class="fig-nombre">Fer</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GRILLA OTROS PROYECTOS -->
+  <div class="proyectos-grilla">
+    <div class="proy-card">
+      <span class="proyecto-tipo">Auditoría · Estrategia digital</span>
+      <h3 class="proyecto-nombre" style="font-size:1.5rem;margin-bottom:1rem;">Auditoría de marca<br><em>Ver Vera</em></h3>
+      <p class="proyecto-desc">
+        Marca artesanal de juguetes y muebles infantiles en madera. 
+        Analicé su Instagram, su Tiendanube y su propuesta de valor. 
+        Entregué un documento de estrategia con análisis de conversión, 
+        recomendaciones de contenido y hoja de ruta de implementación.
+      </p>
+      <div class="proyecto-meta" style="margin-top:2rem;padding-top:1.5rem;">
+        <div>
+          <span class="resultado-num" style="font-size:1.8rem;">Auditoría</span>
+          <span class="resultado-label">estrategia + acción</span>
+        </div>
+        <span class="proyecto-anio">2025</span>
+      </div>
+    </div>
+
+    <div class="proy-card">
+      <span class="proyecto-tipo">Video · Contenido interno</span>
+      <h3 class="proyecto-nombre" style="font-size:1.5rem;margin-bottom:1rem;">Pasión y disciplina<br><em>RE/MAX Alfil</em></h3>
+      <p class="proyecto-desc">
+        Video motivacional para el equipo de agentes previo a una jornada de captación. 
+        Tipografía animada, frases de impacto y ritmo pensado para activar. 
+        Concepto, guión y edición propios. Producción completa de punta a punta.
+      </p>
+      <div class="proyecto-meta" style="margin-top:2rem;padding-top:1.5rem;">
+        <div>
+          <span class="resultado-num" style="font-size:1.8rem;">Producción</span>
+          <span class="resultado-label">idea a entrega</span>
+        </div>
+        <span class="proyecto-anio">2025</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESO -->
+<section class="proceso" id="proceso">
+  <span class="label">Cómo trabajo</span>
+  <h2 class="proceso-title">Sin vueltas.<br><em>Con propósito.</em></h2>
+  <div class="proceso-grid">
+    <div class="proceso-item">
+      <span class="proceso-num">01</span>
+      <h3 class="proceso-nombre">Entiendo el negocio</h3>
+      <p class="proceso-desc">
+        Antes de proponer nada necesito saber qué vendés, a quién le vendés y qué no está funcionando. 
+        Sin eso, cualquier idea creativa es decoración cara.
+      </p>
+    </div>
+    <div class="proceso-item">
+      <span class="proceso-num">02</span>
+      <h3 class="proceso-nombre">Diseño la solución</h3>
+      <p class="proceso-desc">
+        Traigo una propuesta concreta con un objetivo medible. 
+        No mood boards infinitos. Una idea clara con su lógica explicada y su resultado esperado.
+      </p>
+    </div>
+    <div class="proceso-item">
+      <span class="proceso-num">03</span>
+      <h3 class="proceso-nombre">Lo ejecuto yo</h3>
+      <p class="proceso-desc">
+        Hago el trabajo yo misma. No lo tercerizo y te lo presento como propio. 
+        Lo que me comprás es mi criterio y mi tiempo, no el de otra persona.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section class="contacto" id="contacto">
+  <div class="contacto-izq">
+    <h2 class="contacto-title">
+      ¿Tu negocio<br>
+      merece<br>
+      <em>comunicar</em><br>
+      mejor?
+    </h2>
+    <p style="font-family:'DM Mono',monospace;font-size:0.68rem;letter-spacing:0.08em;color:var(--tinta-suave);">
+      La primera conversación<br>no te cuesta nada.
+    </p>
+  </div>
+  <div class="contacto-der">
+    <p class="contacto-intro">
+      Trabajo con negocios locales de La Plata y alrededores. 
+      Si querés entender qué está frenando tu comunicación y qué se puede hacer al respecto, escribime.
+    </p>
+    <div class="contacto-links">
+      <a href="mailto:florencia@ejemplo.com" class="c-link">
+        <span class="c-link-label">Email</span>
+        <span class="c-link-val">florencia@ejemplo.com</span>
+      </a>
+      <a href="https://wa.me/54221XXXXXXX" class="c-link">
+        <span class="c-link-label">WhatsApp</span>
+        <span class="c-link-val">+54 221 XXX XXXX</span>
+      </a>
+      <a href="https://instagram.com/" class="c-link">
+        <span class="c-link-label">Instagram</span>
+        <span class="c-link-val">@florenciamarinelli</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-logo">Florencia Marinelli</span>
+  <span class="footer-copy">© 2026 — La Plata, Argentina</span>
+</footer>
+
+</body>
+</html>
